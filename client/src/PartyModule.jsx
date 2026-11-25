@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef, Fragment } from 'react';
 import { api, downloadFile } from './api';
+import WorkDate from './WorkDate';
 
 // Each row = one Party spanning a 3-year cycle.
 // S.N. is auto-computed from row position (not a stored/editable field — see render below).
@@ -372,6 +373,7 @@ export default function PartyModule({ setStatus }) {
             onChange={(e) => setReturnDate(e.target.value)}
             onBlur={() => saveMeta()} />
         </div>
+        <WorkDate sheetKey={loaded && selectedAgentId && selectedCycle ? `party:${selectedAgentId}:${selectedCycle}` : null} />
         <button onClick={loadSheet}>Load Sheet</button>
         <button onClick={addBlankRow} disabled={!loaded}>+ Add Row</button>
         <button className="secondary" disabled={!loaded} onClick={sortByName}>⇅ Sort by Name</button>

@@ -46717,5 +46717,12 @@
       "created_by": "admin"
     }
   ],
-  "auth_secret": "dc6405b94b528b420faeacc25c04043c64a4d00b2d3351db2da5695ce591101ee2e035ae1ac435b77076cc14586dadf5"
+  "auth_secret": "dc6405b94b528b420faeacc25c04043c64a4d00b2d3351db2da5695ce591101ee2e035ae1ac435b77076cc14586dadf5",
+  "work_dates": {
+    "school:MASTER:1:2026": {
+      "date": "2026-11-28",
+      "by": "admin",
+      "at": "2026-11-25T10:44:43.011Z"
+    }
+  }
 }

@@ -11,6 +11,7 @@ const challanRoutes = require('./routes/challans');
 const exportRoutes = require('./routes/export');
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');
+const workDateRoutes = require('./routes/work-date');
 const { requireAuth, setupAuth } = require('./auth');
 // const orderDetailRoutes = require('./routes/order-details');
 // const exportOrderDetailRoutes = require('./routes/export-order-details');
@@ -29,6 +30,7 @@ async function start() {
   app.use('/api/auth', authRoutes);
   app.use('/api', requireAuth);
   app.use('/api/users', userRoutes);
+  app.use('/api/work-date', workDateRoutes);
 
   // app.use('/api/order-details', orderDetailRoutes);
   // app.use('/api/export', exportOrderDetailRoutes);

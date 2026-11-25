@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { api, downloadFile } from './api';
+import WorkDate from './WorkDate';
 
 const LIST_TABS = [
   { key: 'MASTER', label: 'School Master List' },
@@ -629,6 +630,7 @@ export default function SchoolModule({ setStatus }) {
             {yearOptions.map(y => <option key={y} value={y}>{y}</option>)}
           </select>
         </div>
+        <WorkDate sheetKey={selectedAgentId ? `school:${listType}:${selectedAgentId}:${year}` : null} />
         <div className="tabs">
           {LIST_TABS.map(t => (
             <button

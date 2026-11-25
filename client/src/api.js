@@ -39,6 +39,11 @@ export async function api(path, opts = {}) {
     const err = await res.json().catch(() => ({ error: 'Request failed' }));
     throw new Error(err.error || 'Request failed');
   }
+  // Any data saved in Challan / School / Party tells the "Master Date" box to stamp today's date.
+  const method = String(opts.method || 'GET').toUpperCase();
+  if (method !== 'GET' && /^\/(schools|challans|parties)/.test(path)) {
+    window.dispatchEvent(new Event('cbook-data-saved'));
+  }
   return res.status === 204 ? null : res.json();
 }
 

@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { api, downloadFile } from './api';
+import WorkDate from './WorkDate';
 import Grid from './Grid';
 import NewAgentDialog from './NewAgentDialog';
 
@@ -130,6 +131,7 @@ export default function ChallanModule({ setStatus }) {
             {years.map(y => <option key={y} value={y}>{y}</option>)}
           </select>
         </div>
+        <WorkDate sheetKey={sheetLoaded && selectedAgentId && selectedYear ? `challan:${selectedAgentId}:${selectedYear}` : null} />
         <button onClick={() => loadSheet().catch(err => setStatus(err.message, true))}>Load Sheet</button>
         <button className="secondary" onClick={openNewAgentDialog}>+ New Agent</button>
         <button className="secondary" onClick={openUpdateAgentDialog}>✎ Update Agent</button>
