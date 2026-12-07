@@ -674,7 +674,6 @@ export default function SchoolModule({ setStatus }) {
         <button className="secondary" onClick={doExport}>⬇ Export to Excel</button>
         <button className="secondary" onClick={handleDedupe}>🧹 Clean Duplicates</button>
         <button className="secondary" onClick={sortByName}>⇅ Sort by School Name</button>
-        <button className="secondary" style={{ color: '#b00020', borderColor: '#b00020' }} onClick={deleteAllSchools} disabled={!schools.length}>🗑 Delete All</button>
         <div className="field" style={{ position: 'relative' }} ref={columnPickerRef}>
           <button className="secondary" onClick={() => setShowColumnPicker(v => !v)}>
             ☑ Columns ({displayColumns.length}/{COLUMNS.length})
@@ -724,6 +723,13 @@ export default function SchoolModule({ setStatus }) {
             </span>
           )}
         </span>
+        {/* Kept alone in the far right corner so it is not clicked by mistake. */}
+        <button
+          className="secondary"
+          style={{ color: '#b00020', borderColor: '#b00020', marginLeft: 'auto', fontSize: 11, padding: '3px 8px' }}
+          onClick={deleteAllSchools}
+          disabled={!schools.length}
+        >🗑 Delete All</button>
       </section>
 
       <div id="sheetWrap">
@@ -944,13 +950,19 @@ function SchoolRow({ school, index, rowIndex, columns, updateLocal, queueSave, o
 // Edits are local to the dialog until Save; Cancel (or closing the dialog) discards them.
 function VisitDialog({ school, onClose, onSave }) {
   const dialogRef = useRef(null);
-  const [draft, setDraft] = useState(() => getVisits(school).map(v => ({ ...v })));
+  // What was saved when the dialog opened — used to warn before an old date is overwritten or removed.
+  const original = useRef(getVisits(school).map(v => ({ ...v })));
+  const [draft, setDraft] = useState(() => getVisits(school).map((v, i) => ({ ...v, _orig: i })));
 
   useEffect(() => {
     const el = dialogRef.current;
     if (el && !el.open) el.showModal();
   }, []);
 
+  function fmt(d) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || '');
+    return m ? `${m[3]}/${m[2]}/${m[1]}` : '(khali)';
+  }
   function updateVisit(idx, value) {
     setDraft(prev => prev.map((v, i) => (i === idx ? { ...v, date: value } : v)));
   }
@@ -961,8 +973,23 @@ function VisitDialog({ school, onClose, onSave }) {
     setDraft(prev => prev.filter((_, i) => i !== idx));
   }
   function handleSave() {
+    // Warn if an already-saved date is being changed or removed — it cannot be brought back.
+    const lost = [];
+    original.current.forEach((o, i) => {
+      if (!(o.date || '').trim()) return;
+      const now = draft.find(v => v._orig === i);
+      if (!now) lost.push(`• ${fmt(o.date)} → hata di jayegi`);
+      else if ((now.date || '') !== o.date) lost.push(`• ${fmt(o.date)} → ${fmt(now.date)}`);
+    });
+    if (lost.length && !window.confirm(
+      `Aap purani date badal / hata rahe ho:\n\n${lost.join('\n')}\n\nSave karne par purani date wapas nahi aayegi. Save karein?`
+    )) return;
     // Drop any still-empty rows (e.g. "+ Add Visit" clicked but never filled in).
-    onSave(draft.filter(v => (v.date || '').trim() || (v.remark || '').trim()));
+    onSave(
+      draft
+        .filter(v => (v.date || '').trim() || (v.remark || '').trim())
+        .map(({ _orig, ...rest }) => rest)
+    );
   }
 
   return (
@@ -994,6 +1021,11 @@ function VisitDialog({ school, onClose, onSave }) {
               {v.remark}
             </span>
           ) : <span style={{ flex: '1 1 auto' }} />}
+          {v._orig !== undefined && original.current[v._orig]?.date && (original.current[v._orig].date !== (v.date || '')) && (
+            <span style={{ fontSize: 10, color: '#b26a00', flex: '0 0 auto' }} title="This date was changed and not saved yet">
+              pehle: {fmt(original.current[v._orig].date)}
+            </span>
+          )}
           <button
             type="button"
             className="delete-row-btn"

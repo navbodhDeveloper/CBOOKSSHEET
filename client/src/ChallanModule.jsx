@@ -34,7 +34,7 @@ export default function ChallanModule({ setStatus }) {
   for (let y = currentYear - 3; y <= currentYear + 1; y++) years.push(y);
 
   const agentsInState = agents.filter(a => (a.state || 'MP') === selectedState);
-
+  
   function resolveAgent() {
     return agentsInState.find(a => `${a.name} (${a.area_label})` === agentSearch) || null;
   }

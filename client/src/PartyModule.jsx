@@ -378,8 +378,14 @@ export default function PartyModule({ setStatus }) {
         <button onClick={addBlankRow} disabled={!loaded}>+ Add Row</button>
         <button className="secondary" disabled={!loaded} onClick={sortByName}>⇅ Sort by Name</button>
         <button className="secondary" disabled={!loaded} onClick={handleCleanEmpty}>🧹 Clean Empty Rows</button>
-        <button className="secondary" style={{ color: '#b00020', borderColor: '#b00020' }} disabled={!loaded || !parties.length} onClick={handleDeleteAll}>🗑 Delete All</button>
         <button className="secondary" disabled={!loaded} onClick={doExport}>⬇ Export to Excel</button>
+        {/* Kept alone in the far right corner so it is not clicked by mistake. */}
+        <button
+          className="secondary"
+          style={{ color: '#b00020', borderColor: '#b00020', marginLeft: 'auto', fontSize: 11, padding: '3px 8px' }}
+          disabled={!loaded || !parties.length}
+          onClick={handleDeleteAll}
+        >🗑 Delete All</button>
       </section>
 
       {loaded && (

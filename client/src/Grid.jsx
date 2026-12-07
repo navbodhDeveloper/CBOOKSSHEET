@@ -551,6 +551,7 @@ export default function Grid({ rows, setRows, agentId, year, setStatus }) {
             <tr className="group-row">
               <th colSpan={6}>जावक</th>
               <th colSpan={4} className="section-divider">आवक/वापसी</th>
+              <th></th>
             </tr>
             <tr>
               <th>S.N.</th>
@@ -595,12 +596,17 @@ export default function Grid({ rows, setRows, agentId, year, setStatus }) {
               <td></td>
             </tr>
           </tfoot>
-        </table>
+        </table>  
       </div>
       <div className="row-actions">
         <button onClick={() => { if (addBlankRow()) setTimeout(() => focusCell(rows.length, 1), 0); }}>+ Add Row</button>
         <button className="secondary" onClick={sortByDate}>⇅ Sort by Date</button>
-        <button className="secondary" style={{ color: '#b00020', borderColor: '#b00020' }} onClick={deleteAll}>🗑 Delete All</button>
+        {/* Kept alone in the far right corner so it is not clicked by mistake. */}
+        <button
+          className="secondary"
+          style={{ color: '#b00020', borderColor: '#b00020', float: 'right', fontSize: 11, padding: '3px 8px' }}
+          onClick={deleteAll}
+        >🗑 Delete All</button>
       </div>
     </div>
   );
@@ -700,4 +706,4 @@ function Row({ row, rowIndex, setInputRef, handleKeyDown, queueSave, extraTypes,
   ];
 
   return <tr className={isDuplicate ? 'duplicate-row' : ''}>{cells}</tr>;
-}  
+}

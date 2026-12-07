@@ -1,104 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
+/* ---------- Colour + shape tokens (change these to re-theme the whole app) ---------- */
+:root {
+  --brand: #1f4e78;
+  --brand-dark: #0f3556;
+  --brand-2: #2e75b6;
+  --accent: #f5a524;
+  --bg: #eef2f7;
+  --card: #ffffff;
+  --line: #d7dfea;
+  --line-soft: #e5ebf3;
+  --text: #1e293b;
+  --muted: #64748b;
+  --danger: #c62828;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 18px rgba(15, 23, 42, 0.05);
+}
+
 * { box-sizing: border-box; }
 body {
-  font-family: Calibri, Arial, sans-serif;
+  font-family: 'Inter', 'Noto Sans Devanagari', Calibri, Arial, sans-serif;
   margin: 0;
-  background: #f3f3f3;
-  color: #1a1a1a;
+  background: var(--bg);
+  color: var(--text);
   font-size: 13px;
+  -webkit-font-smoothing: antialiased;
 }
 #root { min-height: 100vh; }
 
+/* ---------- Top bar ---------- */
 .topbar {
-  background: #1f4e78;
+  background: linear-gradient(120deg, var(--brand-dark) 0%, var(--brand) 55%, var(--brand-2) 100%);
   color: white;
-  padding: 10px 16px;
+  padding: 12px 20px 12px;
+  border-bottom: 3px solid var(--accent);
+  box-shadow: 0 4px 16px rgba(15, 53, 86, 0.25);
 }
-.topbar h1 { font-size: 16px; margin: 0 0 8px 0; }
-.module-nav { display: flex; gap: 6px; }
+.topbar h1 {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  letter-spacing: 0.01em;
+}
+.topbar h1::before { content: '📚'; margin-right: 8px; }
+.module-nav { display: flex; gap: 6px; flex-wrap: wrap; }
 .module-nav-btn {
-  background: rgba(255,255,255,0.12);
-  border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   color: white;
-  padding: 6px 12px;
-  border-radius: 3px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-weight: 500;
+  box-shadow: none;
+  transition: background 0.15s, transform 0.15s;
 }
-.module-nav-btn.active { background: white; color: #1f4e78; font-weight: bold; }
+.module-nav-btn:hover { background: rgba(255, 255, 255, 0.24); }
+.module-nav-btn.active {
+  background: white;
+  color: var(--brand);
+  font-weight: 700;
+  border-color: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
 
 .module-title {
-  background: #eef3fa;
-  padding: 8px 16px;
-  font-weight: bold;
-  font-size: 14px;
-  border-bottom: 1px solid #b7c6d9;
+  padding: 16px 20px 2px;
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--brand);
+}
+.module-title::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 18px;
+  background: var(--accent);
+  border-radius: 3px;
+  margin-right: 10px;
+  vertical-align: -3px;
 }
 
+/* ---------- Toast ---------- */
 .global-status {
   position: fixed;
-  bottom: 12px;
-  right: 16px;
-  background: #333;
+  bottom: 16px;
+  right: 20px;
+  background: #1e293b;
   color: white;
-  padding: 6px 14px;
-  border-radius: 4px;
-  font-size: 12px;
-  opacity: 0.95;
+  padding: 9px 16px;
+  border-radius: 9px;
+  border-left: 4px solid #4ade80;
+  font-size: 12.5px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.3);
+  z-index: 100;
+  animation: toast-in 0.2s ease-out;
 }
 .global-status:empty { display: none; }
-.global-status.error { background: #b00020; }
+.global-status.error { background: #7f1d1d; border-left-color: #f87171; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-.tabs { display: flex; gap: 4px; }
-.tab-btn {
-  background: white;
-  color: #1f4e78;
-  border: 1px solid #8ea9c1;
-  padding: 6px 10px;
+/* ---------- List tabs (Master / NEW / CBSE) ---------- */
+.tabs {
+  display: flex;
+  gap: 2px;
+  background: #e4ecf5;
+  padding: 3px;
+  border-radius: 10px;
 }
-.tab-btn.active { background: #2e75b6; color: white; }
+.tab-btn {
+  background: transparent;
+  color: var(--brand);
+  border: none;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: none;
+}
+.tab-btn:hover { background: rgba(255, 255, 255, 0.7); }
+.tab-btn.active {
+  background: var(--brand-2);
+  color: white;
+  box-shadow: 0 2px 6px rgba(46, 117, 182, 0.35);
+}
 
+/* ---------- Filter / controls card ---------- */
 .controls {
   display: flex;
   align-items: flex-end;
-  gap: 12px;
-  padding: 12px 16px;
-  background: #dce6f1;
-  border-bottom: 1px solid #b7c6d9;
+  gap: 14px;
+  margin: 10px 16px 0;
+  padding: 14px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
   flex-wrap: wrap;
 }
-.field { display: flex; flex-direction: column; gap: 2px; }
-.field label { font-size: 11px; font-weight: bold; color: #333; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
 .field input, .field select {
-  padding: 5px 6px;
-  border: 1px solid #8ea9c1;
+  padding: 7px 10px;
+  border: 1px solid #c3cfdd;
+  border-radius: 8px;
   min-width: 220px;
   font-size: 13px;
+  font-family: inherit;
+  background: #fff;
+  color: var(--text);
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
+.field input:focus, .field select:focus {
+  outline: none;
+  border-color: var(--brand-2);
+  box-shadow: 0 0 0 3px rgba(46, 117, 182, 0.2);
+}
+.field input:disabled, .field select:disabled, .field input[readonly] {
+  background: #f1f5f9;
+  color: var(--muted);
+}
+/* The Master Date stands out so people notice it */
+#masterDate { border-color: var(--accent); background: #fffaf0; }
+#masterDate:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(245, 165, 36, 0.25); }
+
+/* ---------- Buttons ---------- */
 button {
-  padding: 6px 12px;
-  border: 1px solid #1f4e78;
-  background: #2e75b6;
+  padding: 7px 14px;
+  border: 1px solid var(--brand-2);
+  border-radius: 8px;
+  background: var(--brand-2);
   color: white;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-family: inherit;
+  box-shadow: 0 1px 2px rgba(31, 78, 120, 0.25);
+  transition: background 0.15s, border-color 0.15s, filter 0.15s, box-shadow 0.15s;
 }
-button.secondary { background: white; color: #1f4e78; }
-button:disabled { opacity: 0.5; cursor: not-allowed; }
-.status { font-size: 12px; color: #444; margin-left: 8px; }
-.status.error { color: #b00020; font-weight: bold; }
+button:hover:not(:disabled) { filter: brightness(1.08); }
+button:active:not(:disabled) { filter: brightness(0.95); }
+button:focus-visible { outline: 3px solid rgba(245, 165, 36, 0.55); outline-offset: 1px; }
+button.secondary {
+  background: #fff;
+  color: var(--brand);
+  border-color: #b9c8da;
+  box-shadow: none;
+}
+button.secondary:hover:not(:disabled) { background: #eef4fb; border-color: var(--brand-2); filter: none; }
+/* Red "danger" buttons (Delete All) get a red hover */
+button.secondary[style*="b00020"]:hover:not(:disabled) { background: #fdecea; border-color: var(--danger); }
+button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+.status { font-size: 12px; color: var(--muted); margin-left: 8px; }
+.status.error { color: var(--danger); font-weight: 700; }
 
-#sheetWrap { padding: 12px 16px; }
+#sheetWrap { padding: 14px 16px; }
 
+/* ---------- Data tables ---------- */
 /* Sticky headers need a container that ACTUALLY scrolls internally, not one that
-   merely overflows into page scroll. Previously this only set overflow-x: auto with
-   no height limit, so the pane never developed its own vertical scrollbar — the whole
-   page scrolled past it instead, and the sticky header had nothing to pin itself
-   against. Giving it a real max-height (and explicit overflow-y) is what makes
-   `position: sticky; top: 0` on the header actually take effect while scrolling. */
+   merely overflows into page scroll. Giving it a real max-height (and explicit
+   overflow-y) is what makes `position: sticky; top: 0` on the header take effect. */
 .table-scroll {
   overflow-x: auto;
   overflow-y: auto;
   max-height: 70vh;
-  border: 1px solid #999;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  scrollbar-color: #b8c6d8 #eef2f7;
 }
+.table-scroll::-webkit-scrollbar { height: 11px; width: 11px; }
+.table-scroll::-webkit-scrollbar-track { background: #eef2f7; }
+.table-scroll::-webkit-scrollbar-thumb { background: #b8c6d8; border-radius: 8px; border: 2px solid #eef2f7; }
+.table-scroll::-webkit-scrollbar-thumb:hover { background: #94a9c2; }
 
 table.grid {
   border-collapse: collapse;
@@ -106,54 +225,75 @@ table.grid {
   background: white;
 }
 table.grid th, table.grid td {
-  border: 1px solid #b0b0b0;
+  border: 1px solid var(--line-soft);
   padding: 3px 4px;
   text-align: center;
   white-space: nowrap;
 }
 table.grid thead th {
-  background: #d9e1f2;
-  font-weight: bold;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 600;
   position: sticky;
   top: 0;
   z-index: 2;
   font-size: 11px;
+  letter-spacing: 0.02em;
+  border-color: rgba(255, 255, 255, 0.16);
 }
-table.grid thead tr.group-row th { background: #b4c7e7; }
-table.grid tbody tr:nth-child(even) { background: #f7f9fc; }
+table.grid thead tr.group-row th { background: var(--brand-2); font-size: 12px; }
+table.grid tbody tr:nth-child(even) { background: #f6f9fd; }
+table.grid tbody tr:hover { background: #e8f1fb; }
 table.grid tbody td input {
   width: 100%;
   border: none;
   text-align: center;
   padding: 3px 2px;
   font-size: 12px;
+  font-family: inherit;
+  color: var(--text);
   background: transparent;
 }
 table.grid tbody td input:focus {
-  outline: 2px solid #2e75b6;
-  background: #fff8dc;
+  outline: 2px solid var(--brand-2);
+  border-radius: 4px;
+  background: #fffbe6;
+}
+/* Tick boxes stay normal size (the school grid made them huge) */
+table.grid tbody td input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  min-height: 0;
+  padding: 0;
+  accent-color: var(--brand-2);
+  cursor: pointer;
 }
 table.grid tbody td.text-left input { text-align: left; }
 table.grid tfoot td {
-  background: #ffe699;
-  font-weight: bold;
+  background: #fff3cd;
+  color: #5a4300;
+  font-weight: 700;
+  border-top: 2px solid var(--accent);
 }
-.section-divider { border-left: 3px solid #1f4e78 !important; }
-.row-actions { margin-top: 8px; }
+.section-divider { border-left: 3px solid var(--accent) !important; }
+.row-actions { margin-top: 12px; }
+.row-actions > button + button { margin-left: 8px; }
 
 td.delete-col { padding: 0; }
 .select-col { width: 28px; padding: 3px 4px !important; text-align: center; }
 .delete-row-btn {
   background: transparent;
   border: none;
-  color: #b00020;
-  font-weight: bold;
-  font-size: 13px;
+  box-shadow: none;
+  color: var(--danger);
+  font-weight: 700;
+  font-size: 14px;
   padding: 4px 8px;
   cursor: pointer;
   width: 100%;
+  border-radius: 0;
 }
-.delete-row-btn:hover { background: #fbe4e4; }
+.delete-row-btn:hover { background: #fde8e8; }
 
 table.grid tbody td textarea {
   width: 100%;
@@ -162,18 +302,22 @@ table.grid tbody td textarea {
   padding: 3px 4px;
   font-size: 12px;
   font-family: inherit;
+  color: var(--text);
   resize: vertical;
   background: transparent;
 }
 table.grid tbody td textarea:focus {
-  outline: 2px solid #2e75b6;
-  background: #fff8dc;
+  outline: 2px solid var(--brand-2);
+  border-radius: 4px;
+  background: #fffbe6;
 }
 table.grid tbody td select {
   width: 100%;
   border: none;
   background: transparent;
   font-size: 12px;
+  font-family: inherit;
+  color: var(--text);
   text-align: center;
 }
 .radio-group { display: flex; gap: 8px; justify-content: center; }
@@ -181,29 +325,51 @@ table.grid tbody td select {
 table.school-grid th, table.school-grid td { white-space: normal; }
 table.school-grid td.text-left { text-align: left; }
 
-dialog { border: 1px solid #999; border-radius: 4px; padding: 16px 20px; width: 320px; }
-dialog h2 { margin-top: 0; font-size: 15px; }
-dialog label { display: block; margin-bottom: 10px; font-size: 12px; font-weight: bold; }
-dialog input { width: 100%; padding: 5px; margin-top: 4px; border: 1px solid #999; font-size: 13px; }
-.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+/* ---------- Dialogs ---------- */
+dialog {
+  border: none;
+  border-radius: 14px;
+  padding: 22px 24px;
+  width: 340px;
+  color: var(--text);
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+  animation: dialog-in 0.18s ease-out;
+}
+dialog::backdrop { background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(3px); }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+dialog h2 { margin: 0 0 14px; font-size: 16px; color: var(--brand); }
+dialog label { display: block; margin-bottom: 12px; font-size: 12px; font-weight: 600; color: #334155; }
+dialog input {
+  width: 100%;
+  padding: 7px 10px;
+  margin-top: 4px;
+  border: 1px solid #c3cfdd;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+}
+dialog input:focus, dialog textarea:focus, dialog select:focus {
+  outline: none;
+  border-color: var(--brand-2);
+  box-shadow: 0 0 0 3px rgba(46, 117, 182, 0.2);
+}
+dialog input[type="checkbox"], dialog input[type="radio"] { width: auto; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 
-
-
+/* ---------- Pagination ---------- */
 .pagination {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
-  background: #eef3fa;
-  border-top: 1px solid #b7c6d9;
+  padding: 12px 16px 16px;
 }
-.page-info { font-size: 12px; color: #333; font-weight: bold; margin: 0 6px; }
+.page-info { font-size: 12px; color: var(--muted); font-weight: 600; margin: 0 6px; }
 
 table.order-grid th, table.order-grid td { font-size: 11px; }
 .summary-tables { padding: 16px; }
-.summary-tables h3 { font-size: 13px; margin: 20px 0 6px 0; color: #1f4e78; }
+.summary-tables h3 { font-size: 13px; margin: 20px 0 6px 0; color: var(--brand); }
 table.summary-grid { max-width: 900px; }
-.summary-note { font-size: 11px; color: #666; max-width: 900px; margin-top: 10px; }
+.summary-note { font-size: 11px; color: var(--muted); max-width: 900px; margin-top: 10px; }
 .flag-group { display: flex; justify-content: center; }
 
 .duplicate-row td {
@@ -220,6 +386,7 @@ table.school-grid th, table.school-grid td {
   font-size: 13px;
   min-width: 90px;
 }
+table.school-grid th.select-col, table.school-grid td.select-col { min-width: 0; }
 table.school-grid td input,
 table.school-grid td select {
   font-size: 13px;

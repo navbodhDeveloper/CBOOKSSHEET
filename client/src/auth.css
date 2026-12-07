@@ -1,43 +1,61 @@
-/* Login screen, user box in the top bar, and Users dialog */
+/* Login screen, user box in the top bar, Users dialog and footer */
 .topbar { position: relative; }
 .user-box {
-  position: absolute; right: 16px; top: 10px;
+  position: absolute; right: 20px; top: 12px;
   display: flex; align-items: center; gap: 6px; font-size: 12px;
 }
-.user-box .user-name { margin-right: 4px; }
+.user-box .user-name {
+  margin-right: 4px; padding: 5px 12px; border-radius: 999px;
+  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
+}
 .user-box button {
   background: rgba(255,255,255,0.12); color: white;
   border: 1px solid rgba(255,255,255,0.3);
-  padding: 4px 10px; font-size: 12px; border-radius: 3px;
+  padding: 5px 12px; font-size: 12px; border-radius: 999px; box-shadow: none;
 }
+.user-box button:hover { background: rgba(255,255,255,0.25); }
 
-.login-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 16px; background: #f3f3f3; }
+.login-wrap {
+  flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(245,165,36,0.18), transparent 40%),
+    linear-gradient(135deg, #0f3556 0%, #1f4e78 55%, #2e75b6 100%);
+}
 .login-card {
-  background: white; border: 1px solid #b7c6d9; border-radius: 6px;
-  padding: 24px 28px; width: 100%; max-width: 360px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  background: white; border-radius: 16px; border-top: 5px solid var(--accent);
+  padding: 30px 32px 28px; width: 100%; max-width: 380px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+  animation: dialog-in 0.25s ease-out;
 }
-.login-card h1 { font-size: 17px; margin: 0 0 4px 0; color: #1f4e78; }
-.login-sub { margin: 0 0 16px 0; color: #555; font-size: 12px; }
-.login-card label { display: block; margin-bottom: 12px; font-size: 12px; font-weight: bold; }
-.login-card input { width: 100%; padding: 7px; margin-top: 4px; border: 1px solid #999; font-size: 14px; }
-.login-card button[type="submit"] { width: 100%; padding: 8px; font-size: 14px; }
-.login-error { background: #fdecea; color: #b00020; padding: 6px 8px; border-radius: 3px; margin-bottom: 10px; font-size: 12px; }
-.login-notice { background: #fff4ce; color: #6b4e00; padding: 6px 8px; border-radius: 3px; margin-bottom: 10px; font-size: 12px; }
+.login-card h1 { font-size: 18px; margin: 0 0 4px 0; color: var(--brand); text-align: center; line-height: 1.35; }
+.login-card h1::before { content: '📚'; display: block; font-size: 38px; margin-bottom: 8px; }
+.login-sub { margin: 0 0 20px 0; color: var(--muted); font-size: 12.5px; text-align: center; }
+.login-card label { display: block; margin-bottom: 14px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.login-card input {
+  width: 100%; padding: 10px 12px; margin-top: 5px; border: 1px solid #c3cfdd; border-radius: 9px;
+  font-size: 14px; font-family: inherit; text-transform: none; letter-spacing: normal;
+}
+.login-card input:focus { outline: none; border-color: var(--brand-2); box-shadow: 0 0 0 3px rgba(46,117,182,0.2); }
+.login-card button[type="submit"] { width: 100%; padding: 11px; font-size: 14px; margin-top: 4px; border-radius: 9px; }
+.login-error { background: #fdecea; color: #b00020; padding: 8px 10px; border-radius: 8px; margin-bottom: 12px; font-size: 12px; }
+.login-notice { background: #fff4ce; color: #6b4e00; padding: 8px 10px; border-radius: 8px; margin-bottom: 12px; font-size: 12px; }
 
-.user-table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 12px; }
-.user-table th, .user-table td { border: 1px solid #ccd5e0; padding: 5px 7px; text-align: left; }
-.user-table th { background: #eef3fa; }
+.user-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 12px; }
+.user-table th, .user-table td { border-bottom: 1px solid var(--line-soft); padding: 8px 8px; text-align: left; }
+.user-table th { background: #eef3fa; color: var(--brand); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
 .user-actions { display: flex; gap: 4px; flex-wrap: wrap; }
-.user-actions button { padding: 2px 7px; font-size: 11px; }
-.user-add { border-top: 1px solid #ccd5e0; padding-top: 4px; }
-.user-add h3 { font-size: 13px; margin: 8px 0; }
+.user-actions button { padding: 3px 9px; font-size: 11px; }
+.user-add { border-top: 1px solid var(--line); padding-top: 4px; }
+.user-add h3 { font-size: 13px; margin: 10px 0; color: var(--brand); }
 
 /* Page layout: footer always sits at the bottom */
 .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
 .app-footer {
-  margin-top: auto; padding: 8px 16px; text-align: center;
-  background: #1f4e78; color: rgba(255,255,255,0.85); font-size: 12px;
+  margin-top: auto; padding: 10px 16px; text-align: center;
+  background: linear-gradient(120deg, var(--brand-dark), var(--brand));
+  border-top: 3px solid var(--accent);
+  color: rgba(255,255,255,0.85); font-size: 12px;
 }
-.app-footer a { color: white; font-weight: bold; text-decoration: underline; }
+.app-footer a { color: #ffd37a; font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(255,211,122,0.5); }
+.app-footer a:hover { color: #fff; border-bottom-color: #fff; }
 .footer-sep { margin: 0 8px; opacity: 0.6; }
